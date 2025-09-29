@@ -31,7 +31,7 @@ public class Server{
         try{
             str = in.readLine();
             System.out.println("Stringa ricevuta: " + str);
-            String response = "Ciao " + str;
+            String response = str;
             out.println(response);
         } catch (Exception e) {
             e.printStackTrace();
@@ -41,6 +41,6 @@ public class Server{
     public static void main(String[] args) {
         Server server = new Server();
         server.listen();
-        server.comunica("niciola");
+        server.comunica("");
     }
 }

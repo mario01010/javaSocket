@@ -33,10 +33,9 @@ public class Client {
         try{
             System.out.println("inserisci il messaggio da inviare");
             String testo = t.readLine();
-
             out.println(testo);
             String respose = in.readLine();
-            System.out.println("resposta da inviare: " + respose);
+            System.out.println("resposta inviata: " + respose);
             client.close();
         } catch(Exception e){
             e.printStackTrace();
