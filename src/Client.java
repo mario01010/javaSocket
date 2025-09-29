@@ -22,9 +22,30 @@ public class Client {
             t = new BufferedReader(new InputStreamReader(System.in));
 
             out = new PrintWriter(client.getOutputStream(), true);
+            in = new BufferedReader(new InputStreamReader(client.getInputStream()));
         } catch(Exception e){
             e.printStackTrace();
         }
         return client;
+    }
+
+    public void comunica(){
+        try{
+            System.out.println("inserisci il messaggio da inviare");
+            String testo = t.readLine();
+
+            out.println(testo);
+            String respose = in.readLine();
+            System.out.println("resposta da inviare: " + respose);
+            client.close();
+        } catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        Client client = new Client();
+        client.connection();
+        client.comunica();
     }
 }
